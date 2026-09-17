@@ -17,7 +17,17 @@ EventHandler = Callable[[dict[str, Any]], Awaitable[bool]]
 
 
 class BridgeClient:
-    def __init__(self, config: BridgeConfig, dedupe: EventDeduplicator, on_event: EventHandler, connector=None):
+    def __init__(
+        self,
+        config: BridgeConfig,
+        dedupe: EventDeduplicator,
+        on_event: EventHandler,
+        connector=None,
+        *,
+        initial_retry: float = 1.0,
+        max_retry: float = 60.0,
+        retry_jitter: float = 0.25,
+    ):
         self.config = config
         self.dedupe = dedupe
         self.on_event = on_event
@@ -26,13 +36,16 @@ class BridgeClient:
         self.websocket = None
         self.stop_event = asyncio.Event()
         self.connected = False
+        self.initial_retry = initial_retry
+        self.max_retry = max_retry
+        self.retry_jitter = retry_jitter
 
     async def _connect(self):
         from websockets.asyncio.client import connect
         return await connect(self.config.websocket_url, max_size=1024 * 1024, ping_interval=20, ping_timeout=20, open_timeout=10)
 
     async def run(self) -> None:
-        delay = 1.0
+        delay = self.initial_retry
         while not self.stop_event.is_set():
             try:
                 websocket = await self.connector()
@@ -43,7 +56,7 @@ class BridgeClient:
                     if first.get("protocol") != PROTOCOL or first.get("type") != "hello":
                         raise RuntimeError("Bridge authentication failed")
                     self.connected = True
-                    delay = 1.0
+                    delay = self.initial_retry
                     await self._receive(websocket)
             except asyncio.CancelledError:
                 raise
@@ -51,10 +64,10 @@ class BridgeClient:
                 self.connected = False
                 self.websocket = None
                 try:
-                    await asyncio.wait_for(self.stop_event.wait(), delay + random.random() * 0.25)
+                    await asyncio.wait_for(self.stop_event.wait(), delay + random.random() * self.retry_jitter)
                 except TimeoutError:
                     pass
-                delay = min(delay * 2, 60)
+                delay = min(delay * 2, self.max_retry)
 
     async def stop(self) -> None:
         self.stop_event.set()

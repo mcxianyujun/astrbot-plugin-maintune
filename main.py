@@ -13,6 +13,7 @@ from maintune_bridge.client import BridgeClient
 from maintune_bridge.commands import help_text, parse_command
 from maintune_bridge.config import BridgeConfig
 from maintune_bridge.dedupe import EventDeduplicator
+from maintune_bridge.presentation import format_event, notification_sessions
 
 
 class MaintuneBridge(Star):
@@ -69,22 +70,11 @@ class MaintuneBridge(Star):
         config = self.config
         if not config or event.get("event") not in config.notify_events:
             return True
-        text = self._format_event(event)
+        text = format_event(event)
         results = []
-        for user_id in config.notify_users:
-            results.append(await self.context.send_message(f"aiocqhttp:FriendMessage:{user_id}", MessageChain().message(text)))
-        for group_id in config.notify_groups:
-            results.append(await self.context.send_message(f"aiocqhttp:GroupMessage:{group_id}", MessageChain().message(text)))
+        for session in notification_sessions(config):
+            results.append(await self.context.send_message(session, MessageChain().message(text)))
         return all(results) if results else True
-
-    def _format_event(self, event: dict) -> str:
-        task = event.get("task") or {}
-        lines = ["[Maintune]", f"Repository: {event.get('repository') or '-'}", f"Event: {event.get('event')}"]
-        if task:
-            lines.extend([f"Task #{task.get('id')}", f"Status: {task.get('status')}", str(task.get("title") or "")])
-        if event.get("event") == "task.waiting_for_owner" and task.get("id"):
-            lines.extend(["Commands:", f"/maintune implement {task['id']}", f"/maintune reject {task['id']}", f"/maintune defer {task['id']}"])
-        return "\n".join(line for line in lines if line)
 
     def _format_response(self, action: str, data) -> str:
         if action == "status":
