@@ -8,7 +8,7 @@
     "description": "Bridge Token secret reference",
     "type": "string",
     "default": "${MAINTUNE_BRIDGE_TOKEN}",
-    "hint": "Use an environment reference. The raw token must not be stored in AstrBot plugin config.",
+    "hint": "Use ${MAINTUNE_BRIDGE_TOKEN}, or file:bridge-token for a mode-600 file under this plugin's data directory. Never store the raw token here.",
     "obvious_hint": true
   },
   "allowed_users": {

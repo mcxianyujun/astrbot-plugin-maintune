@@ -27,8 +27,8 @@ class MaintuneBridge(Star):
     @filter.on_astrbot_loaded()
     async def on_loaded(self):
         try:
-            self.config = BridgeConfig.from_mapping(dict(self.raw_config))
             data = Path(get_astrbot_data_path()) / "plugin_data" / "astrbot_plugin_maintune"
+            self.config = BridgeConfig.from_mapping(dict(self.raw_config), data)
             self.client = BridgeClient(self.config, EventDeduplicator(data / "event-ids.json"), self._on_event)
             self.client_task = asyncio.create_task(self.client.run())
         except Exception as error:

@@ -7,8 +7,9 @@ status, task, and explicit Owner Decision commands.
 Configure `maintune_url`, `allowed_users`, `allowed_groups`, `notify_users`,
 `notify_groups`, and `notify_events`. Keep command authorization separate from
 notification destinations. `bridge_token` must remain the environment reference
-`${MAINTUNE_BRIDGE_TOKEN}`; set the real value in the AstrBot process environment
-so it is not stored or displayed in plugin configuration.
+`${MAINTUNE_BRIDGE_TOKEN}` or a `file:bridge-token` reference to a mode-600 file
+inside this plugin's AstrBot data directory. The raw value is never stored or
+displayed in plugin configuration.
 
 If no command whitelist is configured, only AstrBot administrators may control
 Maintune, and only through private chat. A group in `allowed_groups` does not

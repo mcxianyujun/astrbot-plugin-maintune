@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -30,16 +31,25 @@ class BridgeConfig:
     notify_events: frozenset[str]
 
     @classmethod
-    def from_mapping(cls, value: dict[str, Any]) -> "BridgeConfig":
+    def from_mapping(cls, value: dict[str, Any], secret_root: Path | None = None) -> "BridgeConfig":
         url = str(value.get("maintune_url", "")).rstrip("/")
         parsed = urlsplit(url)
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:
             raise ValueError("maintune_url must be an HTTPS URL without credentials, query, or fragment")
         reference = str(value.get("bridge_token", ""))
         match = ENV_REFERENCE.fullmatch(reference)
-        if not match:
-            raise ValueError("bridge_token must be an environment reference such as ${MAINTUNE_BRIDGE_TOKEN}")
-        token = os.environ.get(match.group(1), "")
+        if match:
+            token = os.environ.get(match.group(1), "")
+        elif reference.startswith("file:") and secret_root is not None:
+            filename = reference.removeprefix("file:")
+            if not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", filename):
+                raise ValueError("bridge_token file reference is invalid")
+            path = (secret_root.resolve() / filename).resolve()
+            if path.parent != secret_root.resolve() or not path.is_file():
+                raise ValueError("Bridge Token file is missing")
+            token = path.read_text(encoding="utf-8").strip()
+        else:
+            raise ValueError("bridge_token must be an environment or plugin-data file reference")
         if len(token) < 32:
             raise ValueError("Bridge Token environment variable is missing or invalid")
         events = value.get("notify_events", [])
