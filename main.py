@@ -5,17 +5,24 @@ from pathlib import Path
 
 from astrbot.api import AstrBotConfig, logger
 from astrbot.api.event import AstrMessageEvent, MessageChain, filter
-from astrbot.api.star import Context, Star
+from astrbot.api.star import Context, Star, register
 from astrbot.core.utils.astrbot_path import get_astrbot_data_path
 
-from maintune_bridge.auth import CommandContext, authorize
-from maintune_bridge.client import BridgeClient
-from maintune_bridge.commands import help_text, parse_command
-from maintune_bridge.config import BridgeConfig
-from maintune_bridge.dedupe import EventDeduplicator
-from maintune_bridge.presentation import format_event, notification_sessions
+from .maintune_bridge.auth import CommandContext, authorize
+from .maintune_bridge.client import BridgeClient
+from .maintune_bridge.commands import help_text, parse_command
+from .maintune_bridge.config import BridgeConfig
+from .maintune_bridge.dedupe import EventDeduplicator
+from .maintune_bridge.presentation import format_event, notification_sessions
 
 
+@register(
+    "astrbot_plugin_maintune",
+    "mcxianyujun",
+    "Maintune notifications, task queries, and explicit Owner Decisions.",
+    "0.1.0-dev",
+    "https://github.com/mcxianyujun/astrbot-plugin-maintune",
+)
 class MaintuneBridge(Star):
     def __init__(self, context: Context, config: AstrBotConfig | None = None):
         super().__init__(context)
