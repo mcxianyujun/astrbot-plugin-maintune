@@ -1,0 +1,39 @@
+{
+  "maintune_url": {
+    "description": "Maintune HTTPS URL",
+    "type": "string",
+    "default": "https://maintune.example.com"
+  },
+  "bridge_token": {
+    "description": "Bridge Token secret reference",
+    "type": "string",
+    "default": "${MAINTUNE_BRIDGE_TOKEN}",
+    "hint": "Use an environment reference. The raw token must not be stored in AstrBot plugin config.",
+    "obvious_hint": true
+  },
+  "allowed_users": {
+    "description": "QQ users allowed to run Maintune commands",
+    "type": "list",
+    "default": []
+  },
+  "allowed_groups": {
+    "description": "QQ groups where authorized users may run Maintune commands",
+    "type": "list",
+    "default": []
+  },
+  "notify_users": {
+    "description": "QQ private-message notification destinations",
+    "type": "list",
+    "default": []
+  },
+  "notify_groups": {
+    "description": "QQ group notification destinations",
+    "type": "list",
+    "default": []
+  },
+  "notify_events": {
+    "description": "Maintune events to notify",
+    "type": "list",
+    "default": ["task.started", "task.waiting_for_owner", "task.completed", "task.failed", "pr.created", "pr.changes_requested", "pr.merged", "ci.failed"]
+  }
+}
