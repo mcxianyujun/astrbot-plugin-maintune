@@ -13,7 +13,14 @@ from .maintune_bridge.client import BridgeClient
 from .maintune_bridge.commands import help_text, parse_command
 from .maintune_bridge.config import BridgeConfig
 from .maintune_bridge.dedupe import EventDeduplicator
-from .maintune_bridge.presentation import format_event, notification_sessions
+from .maintune_bridge.presentation import (
+    format_event,
+    format_owner_decision,
+    format_status,
+    format_task,
+    format_tasks,
+    notification_sessions,
+)
 
 
 @register(
@@ -53,16 +60,16 @@ class MaintuneBridge(Star):
         group_id = str(event.get_group_id() or "") or None
         config = self.config
         if not config or not authorize(CommandContext(str(event.get_sender_id()), event.is_admin(), group_id), config.allowed_users, config.allowed_groups):
-            yield event.plain_result("Maintune command denied.")
+            yield event.plain_result("无权执行 Maintune 命令。")
             return
         if command.action == "help":
             yield event.plain_result(help_text())
             return
         if command.action == "invalid":
-            yield event.plain_result("Invalid Maintune command. Use /maintune help.")
+            yield event.plain_result("命令格式无效，请使用 /maintune help 查看帮助。")
             return
         if not self.client:
-            yield event.plain_result("Maintune bridge is unavailable.")
+            yield event.plain_result("Maintune 桥接当前不可用。")
             return
         try:
             if command.action == "owner_decision":
@@ -74,7 +81,7 @@ class MaintuneBridge(Star):
             yield event.plain_result(self._format_response(command.action, data))
         except Exception as error:
             logger.warning("Maintune bridge request failed: %s", type(error).__name__)
-            yield event.plain_result("Maintune request failed; check bridge status.")
+            yield event.plain_result("Maintune 请求失败，请检查桥接连接状态。")
 
     async def _on_event(self, event: dict) -> bool:
         config = self.config
@@ -92,13 +99,12 @@ class MaintuneBridge(Star):
 
     def _format_response(self, action: str, data) -> str:
         if action == "status":
-            counts = (data or {}).get("counts", {})
-            return f"Maintune: running={counts.get('running', 0)}, waiting_for_owner={counts.get('waiting_for_owner', 0)}, failed={counts.get('failed', 0)}"
+            return format_status(data)
         if action == "tasks":
-            return "\n".join(f"{item.get('id')} · {item.get('status')} · {item.get('repository')} #{item.get('number')}" for item in (data or [])) or "No Maintune tasks."
+            return format_tasks(data)
         if action == "task":
-            return f"Task {data.get('id')}\n{data.get('repository')} #{data.get('number')}\nStatus: {data.get('status')}\n{data.get('summary', '')}"
-        return f"Owner decision accepted: {(data or {}).get('action', '')}"
+            return format_task(data)
+        return format_owner_decision(data)
 
     async def terminate(self):
         if self.client:

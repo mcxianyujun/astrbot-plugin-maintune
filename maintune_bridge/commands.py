@@ -29,12 +29,16 @@ def parse_command(text: str) -> Command | None:
 
 def help_text() -> str:
     return "\n".join([
-        "Maintune commands:",
+        "[Maintune 命令]",
+        "",
         "/maintune help",
         "/maintune status",
         "/maintune tasks",
-        "/maintune task <task_id>",
-        "/maintune implement <task_id>",
-        "/maintune reject <task_id>",
-        "/maintune defer <task_id>",
+        "/maintune task <任务引用>",
+        "/maintune implement <任务引用>",
+        "/maintune reject <任务引用>",
+        "/maintune defer <任务引用>",
+        "",
+        "任务引用可使用通知中显示的短引用，也兼容完整任务 ID。",
+        "Owner 决策只接受以上明确命令，不会从自然语言中推断。",
     ])
