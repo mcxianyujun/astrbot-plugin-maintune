@@ -2,8 +2,9 @@ name: astrbot_plugin_maintune
 display_name: Maintune 双向桥接
 desc: 通过 Maintune Plugin API v1 接收通知、查询任务并提交显式 Owner Decision。
 short_desc: Maintune 通知与安全控制桥接
-version: 0.1.0-dev
+version: 0.1.0-preview.1
 author: mcxianyujun
+license: MIT
 repo: https://github.com/mcxianyujun/astrbot-plugin-maintune
 support_platforms:
   - aiocqhttp

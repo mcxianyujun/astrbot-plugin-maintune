@@ -27,7 +27,7 @@ from .maintune_bridge.presentation import (
     "astrbot_plugin_maintune",
     "mcxianyujun",
     "Maintune notifications, task queries, and explicit Owner Decisions.",
-    "0.1.0-dev",
+    "0.1.0-preview.1",
     "https://github.com/mcxianyujun/astrbot-plugin-maintune",
 )
 class MaintuneBridge(Star):

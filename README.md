@@ -1,5 +1,7 @@
 # Maintune 双向桥接
 
+> **Preview v0.1.0-preview.1** · 本项目使用 [MIT License](LICENSE)。
+
 在 AstrBot 中接收 Maintune 通知、查询维护任务，并通过明确命令提交 Owner Decision。
 
 已验证兼容 AstrBot 4.26.8，要求 AstrBot 4.26 或更高版本。插件通过 Maintune 的认证 WebSocket 连接工作，不要求 AstrBot 开放公网端口。
@@ -22,7 +24,7 @@
 
 ## 安装
 
-1. 通过 AstrBot 插件管理器安装本插件。
+1. 从 GitHub Preview Release 下载源码 ZIP，并通过 AstrBot 插件管理器的本地 ZIP 安装功能安装；也可以按 AstrBot 的源码插件方式安装 tag `v0.1.0-preview.1`。
 2. 在 Maintune 的插件页面安装并启用 AstrBot Bridge `.mtp`。
 3. 在 Maintune 的 AstrBot Bridge 设置中生成 Bridge Token。
 4. 通过环境变量或仅插件可读的文件向 AstrBot 提供 Token。
@@ -87,6 +89,8 @@
 
 # Maintune Bidirectional Bridge
 
+> **Preview v0.1.0-preview.1** · Licensed under the [MIT License](LICENSE).
+
 Receive Maintune notifications, query maintenance tasks, and submit explicit Owner Decisions from AstrBot.
 
 Verified with AstrBot 4.26.8 and requires AstrBot 4.26 or later. The plugin connects to Maintune over an authenticated WebSocket and does not require a public port on AstrBot.
@@ -109,7 +113,7 @@ Verified with AstrBot 4.26.8 and requires AstrBot 4.26 or later. The plugin conn
 
 ## Installation
 
-1. Install this plugin through the AstrBot plugin manager.
+1. Download the source ZIP from the GitHub Preview Release and use AstrBot's local ZIP installation, or install tag `v0.1.0-preview.1` using AstrBot's source-plugin workflow.
 2. Install and enable the AstrBot Bridge `.mtp` package in Maintune.
 3. Generate a Bridge Token in the Maintune plugin settings.
 4. Provide the token to AstrBot through an environment variable or a plugin-only file.
