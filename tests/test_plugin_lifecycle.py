@@ -38,7 +38,7 @@ def test_maintune_commands_stop_the_downstream_model_pipeline():
         and decorator.func.attr == "regex"
         and decorator.args
         and isinstance(decorator.args[0], ast.Constant)
-        and decorator.args[0].value == r"^/maintune(?:\s+.*)?$"
+        and decorator.args[0].value == r"^maintune(?:\s+.*)?$"
         for decorator in handler.decorator_list
     )
 

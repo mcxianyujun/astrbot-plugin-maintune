@@ -16,7 +16,7 @@ class Command:
 
 def parse_command(text: str) -> Command | None:
     parts = text.strip().split()
-    if not parts or parts[0].lower() != "/maintune":
+    if not parts or parts[0].lower() not in {"/maintune", "maintune"}:
         return None
     if len(parts) == 2 and parts[1] in {"help", "status", "tasks"}:
         return Command(parts[1])

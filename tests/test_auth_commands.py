@@ -33,6 +33,8 @@ def test_permission_matrix(admin, sender, group, users, groups, expected):
     ("/maintune implement 42", "owner_decision", "42", "implement"),
     ("/maintune reject 42", "owner_decision", "42", "reject"),
     ("/maintune defer 42", "owner_decision", "42", "defer"),
+    ("maintune status", "status", None, None),
+    ("maintune implement 42", "owner_decision", "42", "implement"),
 ])
 def test_commands_are_explicit(text, action, task, decision):
     command = parse_command(text)
