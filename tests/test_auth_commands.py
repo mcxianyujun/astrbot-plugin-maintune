@@ -51,6 +51,7 @@ def test_config_uses_environment_secret(monkeypatch):
     monkeypatch.setenv("MAINTUNE_BRIDGE_TOKEN", "x" * 48)
     config = BridgeConfig.from_mapping({"maintune_url": "https://maintune.example.com", "bridge_token": "${MAINTUNE_BRIDGE_TOKEN}", "allowed_users": [], "allowed_groups": [], "notify_users": [], "notify_groups": [], "notify_events": []})
     assert config.bridge_token == "x" * 48
+    assert config.platform_id == "default"
     assert config.websocket_url == "wss://maintune.example.com/api/plugins/official.astrbot-bridge/ws"
     with pytest.raises(ValueError, match="environment"):
         BridgeConfig.from_mapping({"maintune_url": "https://maintune.example.com", "bridge_token": "raw-secret", "allowed_users": [], "allowed_groups": [], "notify_users": [], "notify_groups": [], "notify_events": []})
@@ -63,3 +64,10 @@ def test_config_uses_bounded_plugin_data_secret_file(tmp_path):
     values["bridge_token"] = "file:../outside"
     with pytest.raises(ValueError, match="invalid"):
         BridgeConfig.from_mapping(values, tmp_path)
+
+
+def test_config_validates_platform_instance_id(monkeypatch):
+    monkeypatch.setenv("MAINTUNE_BRIDGE_TOKEN", "x" * 48)
+    values = {"maintune_url": "https://maintune.example.com", "bridge_token": "${MAINTUNE_BRIDGE_TOKEN}", "platform_id": "default:bad", "allowed_users": [], "allowed_groups": [], "notify_users": [], "notify_groups": [], "notify_events": []}
+    with pytest.raises(ValueError, match="platform_id"):
+        BridgeConfig.from_mapping(values)

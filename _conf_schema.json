@@ -11,6 +11,11 @@
     "hint": "Use ${MAINTUNE_BRIDGE_TOKEN}, or file:bridge-token for a mode-600 file under this plugin's data directory. Never store the raw token here.",
     "obvious_hint": true
   },
+  "platform_id": {
+    "description": "AstrBot platform instance ID used for proactive notifications",
+    "type": "string",
+    "default": "default"
+  },
   "allowed_users": {
     "description": "QQ users allowed to run Maintune commands",
     "type": "list",

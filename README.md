@@ -7,9 +7,10 @@ AstrBot 4.26+ integration for Maintune's authenticated WebSocket bridge. It
 sends selected Maintune events to OneBot/QQ destinations and supports bounded
 status, task, and explicit Owner Decision commands.
 
-Configure `maintune_url`, `allowed_users`, `allowed_groups`, `notify_users`,
+Configure `maintune_url`, `platform_id`, `allowed_users`, `allowed_groups`, `notify_users`,
 `notify_groups`, and `notify_events`. Keep command authorization separate from
-notification destinations. `bridge_token` must remain the environment reference
+notification destinations. `platform_id` is the AstrBot platform instance ID
+(normally `default`), not the adapter type. `bridge_token` must remain the environment reference
 `${MAINTUNE_BRIDGE_TOKEN}` or a `file:bridge-token` reference to a mode-600 file
 inside this plugin's AstrBot data directory. The raw value is never stored or
 displayed in plugin configuration.

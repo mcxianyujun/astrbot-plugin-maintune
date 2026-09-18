@@ -6,8 +6,9 @@
 面向 AstrBot 4.26+ 的 Maintune 双向桥接插件。它把选定的 Maintune 事件发送到
 OneBot/QQ 私聊或群聊，并提供受限的状态、任务查询和显式 Owner Decision 命令。
 
-配置项包括 `maintune_url`、`allowed_users`、`allowed_groups`、`notify_users`、
+配置项包括 `maintune_url`、`platform_id`、`allowed_users`、`allowed_groups`、`notify_users`、
 `notify_groups` 和 `notify_events`。命令授权与通知目标彼此独立。
+`platform_id` 是 AstrBot 平台实例 ID（通常为 `default`），不是适配器类型。
 `bridge_token` 必须使用环境变量引用 `${MAINTUNE_BRIDGE_TOKEN}`，或指向插件
 数据目录内权限为 600 的文件引用 `file:bridge-token`；真实值不会保存在插件
 配置或显示在管理界面。

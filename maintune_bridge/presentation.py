@@ -6,8 +6,8 @@ from .config import BridgeConfig
 
 
 def notification_sessions(config: BridgeConfig) -> list[str]:
-    users = [f"aiocqhttp:FriendMessage:{item}" for item in sorted(config.notify_users)]
-    groups = [f"aiocqhttp:GroupMessage:{item}" for item in sorted(config.notify_groups)]
+    users = [f"{config.platform_id}:FriendMessage:{item}" for item in sorted(config.notify_users)]
+    groups = [f"{config.platform_id}:GroupMessage:{item}" for item in sorted(config.notify_groups)]
     return users + groups
 
 

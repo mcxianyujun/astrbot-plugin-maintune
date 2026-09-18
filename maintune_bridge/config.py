@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 
 ENV_REFERENCE = re.compile(r"^\$\{([A-Z][A-Z0-9_]{0,127})\}$")
+PLATFORM_ID = re.compile(r"^[A-Za-z0-9_.-]{1,128}$")
 
 
 def _ids(value: Any) -> frozenset[str]:
@@ -24,6 +25,7 @@ def _ids(value: Any) -> frozenset[str]:
 class BridgeConfig:
     maintune_url: str
     bridge_token: str
+    platform_id: str
     allowed_users: frozenset[str]
     allowed_groups: frozenset[str]
     notify_users: frozenset[str]
@@ -52,10 +54,13 @@ class BridgeConfig:
             raise ValueError("bridge_token must be an environment or plugin-data file reference")
         if len(token) < 32:
             raise ValueError("Bridge Token environment variable is missing or invalid")
+        platform_id = str(value.get("platform_id", "default")).strip()
+        if not PLATFORM_ID.fullmatch(platform_id):
+            raise ValueError("platform_id must name an AstrBot platform instance")
         events = value.get("notify_events", [])
         if not isinstance(events, list) or any(not isinstance(item, str) or len(item) > 80 for item in events):
             raise ValueError("notify_events must be a string list")
-        return cls(url, token, _ids(value.get("allowed_users", [])), _ids(value.get("allowed_groups", [])), _ids(value.get("notify_users", [])), _ids(value.get("notify_groups", [])), frozenset(events))
+        return cls(url, token, platform_id, _ids(value.get("allowed_users", [])), _ids(value.get("allowed_groups", [])), _ids(value.get("notify_users", [])), _ids(value.get("notify_groups", [])), frozenset(events))
 
     @property
     def websocket_url(self) -> str:

@@ -11,6 +11,7 @@ def config() -> BridgeConfig:
     return BridgeConfig(
         "https://maintune.example.com",
         "x" * 48,
+        "default",
         frozenset(),
         frozenset(),
         frozenset({"300", "100"}),
@@ -106,10 +107,10 @@ def test_duplicate_event_is_acked_but_not_resent(tmp_path):
 
 def test_notification_destinations_are_separate_and_deterministic():
     assert notification_sessions(config()) == [
-        "aiocqhttp:FriendMessage:100",
-        "aiocqhttp:FriendMessage:300",
-        "aiocqhttp:GroupMessage:200",
-        "aiocqhttp:GroupMessage:400",
+        "default:FriendMessage:100",
+        "default:FriendMessage:300",
+        "default:GroupMessage:200",
+        "default:GroupMessage:400",
     ]
     text = format_event(
         {
