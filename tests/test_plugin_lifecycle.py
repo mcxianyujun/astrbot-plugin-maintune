@@ -33,6 +33,16 @@ def test_maintune_commands_stop_the_downstream_model_pipeline():
     )
 
     assert any(
+        isinstance(decorator, ast.Call)
+        and isinstance(decorator.func, ast.Attribute)
+        and decorator.func.attr == "regex"
+        and decorator.args
+        and isinstance(decorator.args[0], ast.Constant)
+        and decorator.args[0].value == r"^/maintune(?:\s+.*)?$"
+        for decorator in handler.decorator_list
+    )
+
+    assert any(
         isinstance(node, ast.Call)
         and isinstance(node.func, ast.Attribute)
         and isinstance(node.func.value, ast.Name)

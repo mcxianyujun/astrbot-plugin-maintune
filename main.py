@@ -44,7 +44,7 @@ class MaintuneBridge(Star):
         except Exception as error:
             logger.error("Maintune bridge configuration is invalid: %s", type(error).__name__)
 
-    @filter.event_message_type(filter.EventMessageType.ALL)
+    @filter.regex(r"^/maintune(?:\s+.*)?$")
     async def maintune_command(self, event: AstrMessageEvent):
         command = parse_command(event.get_message_str())
         if command is None:
