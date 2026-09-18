@@ -16,3 +16,27 @@ def test_bridge_starts_from_astrbot_plugin_initialize_lifecycle():
 
     assert "initialize" in methods
     assert "on_loaded" not in methods
+
+
+def test_maintune_commands_stop_the_downstream_model_pipeline():
+    source = Path(__file__).parents[1].joinpath("main.py").read_text(encoding="utf-8")
+    tree = ast.parse(source)
+    plugin = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "MaintuneBridge"
+    )
+    handler = next(
+        node
+        for node in plugin.body
+        if isinstance(node, ast.AsyncFunctionDef) and node.name == "maintune_command"
+    )
+
+    assert any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "event"
+        and node.func.attr == "stop_event"
+        for node in ast.walk(handler)
+    )

@@ -49,6 +49,7 @@ class MaintuneBridge(Star):
         command = parse_command(event.get_message_str())
         if command is None:
             return
+        event.stop_event()
         group_id = str(event.get_group_id() or "") or None
         config = self.config
         if not config or not authorize(CommandContext(str(event.get_sender_id()), event.is_admin(), group_id), config.allowed_users, config.allowed_groups):
