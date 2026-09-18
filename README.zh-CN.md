@@ -1,5 +1,8 @@
 # astrbot-plugin-maintune
 
+兼容 AstrBot 4.26 及更高版本；已使用 AstrBot 4.26.8 的官方插件热安装 API
+完成兼容性验证。
+
 面向 AstrBot 4.26+ 的 Maintune 双向桥接插件。它把选定的 Maintune 事件发送到
 OneBot/QQ 私聊或群聊，并提供受限的状态、任务查询和显式 Owner Decision 命令。
 

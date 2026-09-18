@@ -1,5 +1,8 @@
 # astrbot-plugin-maintune
 
+Compatible with AstrBot 4.26 and later; compatibility was verified against
+AstrBot 4.26.8 using its official hot-install plugin API.
+
 AstrBot 4.26+ integration for Maintune's authenticated WebSocket bridge. It
 sends selected Maintune events to OneBot/QQ destinations and supports bounded
 status, task, and explicit Owner Decision commands.
