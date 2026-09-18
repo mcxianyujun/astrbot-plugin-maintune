@@ -80,11 +80,15 @@ class MaintuneBridge(Star):
         config = self.config
         if not config or event.get("event") not in config.notify_events:
             return True
+        event_id = str(event.get("event_id", ""))[:80]
+        logger.info("Maintune event received: type=%s id=%s", str(event.get("event", ""))[:80], event_id)
         text = format_event(event)
         results = []
         for session in notification_sessions(config):
             results.append(await self.context.send_message(session, MessageChain().message(text)))
-        return all(results) if results else True
+        delivered = all(results) if results else True
+        logger.info("Maintune notification result: event_id=%s destinations=%d delivered=%s", event_id, len(results), delivered)
+        return delivered
 
     def _format_response(self, action: str, data) -> str:
         if action == "status":
