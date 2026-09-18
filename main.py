@@ -32,13 +32,15 @@ class MaintuneBridge(Star):
         self.client: BridgeClient | None = None
         self.client_task: asyncio.Task | None = None
 
-    @filter.on_astrbot_loaded()
-    async def on_loaded(self):
+    async def initialize(self) -> None:
+        if self.client_task and not self.client_task.done():
+            return
         try:
             data = Path(get_astrbot_data_path()) / "plugin_data" / "astrbot_plugin_maintune"
             self.config = BridgeConfig.from_mapping(dict(self.raw_config), data)
             self.client = BridgeClient(self.config, EventDeduplicator(data / "event-ids.json"), self._on_event)
-            self.client_task = asyncio.create_task(self.client.run())
+            self.client_task = asyncio.create_task(self.client.run(), name="maintune_bridge_client")
+            logger.info("Maintune bridge client started.")
         except Exception as error:
             logger.error("Maintune bridge configuration is invalid: %s", type(error).__name__)
 
@@ -99,3 +101,5 @@ class MaintuneBridge(Star):
         if self.client_task:
             self.client_task.cancel()
             await asyncio.gather(self.client_task, return_exceptions=True)
+        self.client = None
+        self.client_task = None
