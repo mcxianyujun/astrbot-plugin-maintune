@@ -1,6 +1,6 @@
 # Maintune 双向桥接
 
-> **Preview v0.1.0-preview.1** · 本项目使用 [MIT License](LICENSE)。
+> **Preview v0.1.0-preview.1** · 本项目使用 [MITNC-1.0 license](LICENSE)。
 
 在 AstrBot 中接收 Maintune 通知、查询维护任务，并通过明确命令提交 Owner Decision。要求 AstrBot 4.26 或更高版本，已在 AstrBot 4.26.8 验证。
 

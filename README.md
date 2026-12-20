@@ -1,6 +1,6 @@
 # Maintune 双向桥接
 
-> **Preview v0.1.0-preview.1** · 本项目使用 [MIT License](LICENSE)。
+> **Preview v0.1.0-preview.1** · 本项目使用 [MITNC-1.0 license](LICENSE)。
 
 在 AstrBot 中接收 Maintune 通知、查询维护任务，并通过明确命令提交 Owner Decision。
 
@@ -89,7 +89,7 @@
 
 # Maintune Bidirectional Bridge
 
-> **Preview v0.1.0-preview.1** · Licensed under the [MIT License](LICENSE).
+> **Preview v0.1.0-preview.1** · Licensed under the [MITNC-1.0 license](LICENSE).
 
 Receive Maintune notifications, query maintenance tasks, and submit explicit Owner Decisions from AstrBot.
 
